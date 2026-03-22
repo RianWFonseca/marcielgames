@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Marciel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET E ESTRUTURA */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0a0a0a;
+            color: white;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* FUNDO DEGRADÊ ANIMADO */
+        .bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #000 100%);
+            z-index: -1;
+        }
+
+        /* BOTÃO ESTILO NEON */
+        .btn-principal {
+            padding: 20px 45px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-principal:active {
+            transform: scale(0.9);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        /* MENSAGEM OCULTA */
+        #container-mensagem {
+            display: none;
+            text-align: center;
+        }
+
+        .texto-revelado {
+            font-size: clamp(3rem, 15vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* ANIMAÇÃO DE ENTRADA */
+        .animar {
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes bounceIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+
+    <div id="sessao-clique">
+        <button class="btn-principal" onclick="executar()">Clique aqui</button>
+    </div>
+
+    <div id="container-mensagem">
+        <h1 class="texto-revelado" id="linha1">MARCIEL</h1>
+        <h1 class="texto-revelado" id="linha2" style="animation-delay: 0.2s;">Gay</h1>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        function executar() {
+            // Vibra o celular (Android)
+            if (navigator.vibrate) {
+                navigator.vibrate(100);
+            }
+
+            // Troca as telas
+            document.getElementById('sessao-clique').style.display = 'none';
+            const msg = document.getElementById('container-mensagem');
+            msg.style.display = 'block';
+
+            // Ativa as animações de texto
+            document.getElementById('linha1').classList.add('animar');
+            document.getElementById('linha2').classList.add('animar');
+
+            // Explosão de confetes
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#6366f1', '#a855f7', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
